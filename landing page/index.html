@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anurag Mishra | Data Scientist & Web Developer</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --muted-text-color: #94a3b8;
+            --accent-color: #4f46e5;
+            --card-bg-color: #1e293b;
+            --border-color: #334155;
+        }
+
+        /* --- Global Styles & Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- Header --- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav a {
+            color: var(--muted-text-color);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: white;
+        }
+
+        .social a {
+            color: var(--muted-text-color);
+            text-decoration: none;
+            margin-left: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .social a:hover {
+            color: white;
+        }
+        
+        /* --- Hero Section --- */
+        .hero {
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+        }
+        
+        .hero-text .name {
+             color: var(--accent-color);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--muted-text-color);
+            margin-top: 1rem;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: var(--card-bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .hero-photo img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--border-color);
+        }
+        
+        /* --- General Section Styles --- */
+        .section {
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .section h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .section .heading-underline {
+             width: 80px;
+             height: 4px;
+             background-color: var(--accent-color);
+             margin: 1rem auto 2rem;
+             border-radius: 2px;
+        }
+        
+        .section p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--muted-text-color);
+        }
+
+        /* --- Skills Section --- */
+        .skills-grid {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            text-align: left;
+        }
+
+        .skill-category h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill {
+            margin-bottom: 1rem;
+        }
+        
+        .skill span {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar {
+            background-color: var(--border-color);
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            background-color: var(--accent-color);
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        /* --- Projects Section --- */
+        .projects-grid {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: left;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+             transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .card p {
+            font-size: 0.9rem;
+            margin: 0.5rem 0 1rem;
+        }
+        
+        .card a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* --- Contact Section --- */
+        .contact-box {
+             background-color: rgba(30, 41, 59, 0.5);
+             padding: 2.5rem;
+             border-radius: 16px;
+             border: 1px solid var(--border-color);
+             margin-top: 2rem;
+        }
+
+        /* --- Footer --- */
+        .site-footer {
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--muted-text-color);
+        }
+        
+        /* --- Responsive Design --- */
+        @media (min-width: 768px) {
+            .hero {
+                text-align: left;
+            }
+
+            .hero-inner {
+                flex-direction: row-reverse;
+                justify-content: space-between;
+            }
+            
+            .hero-text h1 {
+                font-size: 4rem;
+            }
+
+            .hero-text p {
+                margin-left: 0;
+            }
+
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .nav {
+                display: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="logo">Anurag Mishra</a>
+            <div>
+                <nav class="nav">
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <div class="social">
+                     <a href="https://github.com/anura2345" target="_blank" aria-label="GitHub">GitHub</a>
+                    <a href="https://www.linkedin.com/in/anurag-mishra-4386832b6/" target="_blank" aria-label="LinkedIn">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-inner">
+                <div class="hero-photo">
+                    <!-- IMPORTANT: Replace this placeholder with the path to your image -->
+                    <img src="myportfolio3.jpg" alt="Anurag Mishra">
+                </div>
+                <div class="hero-text">
+                    <h1>Hi, I'm <span class="name">Anurag Mishra</span></h1>
+                    <p>
+                        A Data Scientist & Web Developer passionate about building data-driven applications and beautiful, responsive websites.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">View My Work</a>
+                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <h2>About Me</h2>
+            <div class="heading-underline"></div>
+            <p>
+                I'm a passionate developer currently interning at **CodeSoft**, with a dual interest in the analytical world of data science and the creative realm of web development. My goal is to leverage data to uncover insights and build intuitive, user-friendly web applications that solve real-world problems. I thrive on learning new technologies and turning complex challenges into elegant solutions.
+            </p>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section" id="skills">
+            <h2>Technical Skills</h2>
+            <div class="heading-underline"></div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Data Science</h3>
+                    <div class="skill">
+                        <span>Python (Pandas, NumPy, Scikit-learn)</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill">
+                        <span>SQL & Databases</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill">
+                        <span>Machine Learning</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Web Development</h3>
+                    <div class="skill">
+                        <span>HTML5 & CSS3</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div>
+                    </div>
+                    <div class="skill">
+                        <span>JavaScript (ES6+) & React</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill">
+                        <span>Node.js & Express</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section" id="projects">
+            <h2>My Projects</h2>
+            <div class="heading-underline"></div>
+            <div class="projects-grid">
+                <div class="card">
+                    <h3>Predictive Analytics Model</h3>
+                    <p>A machine learning model to predict customer churn using Python and Scikit-learn.</p>
+                    <a href="#">View on GitHub &rarr;</a>
+                </div>
+                <div class="card">
+                    <h3>E-commerce Website</h3>
+                    <p>A fully responsive e-commerce front-end built with React, featuring a shopping cart and product filtering.</p>
+                    <a href="#">View on GitHub &rarr;</a>
+                </div>
+                <div class="card">
+                    <h3>Interactive Data Dashboard</h3>
+                    <p>An interactive dashboard visualizing sales data, created with D3.js and connected to a live database.</p>
+                    <a href="#">View on GitHub &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+             <div class="contact-box">
+                <h2>Get In Touch</h2>
+                <p>
+                    I'm currently open to new opportunities and collaborations. My inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <a href="mailto:anuragmishra4379@gmail.com" class="btn btn-primary">
+                        Say Hello
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2025 Anurag Mishra. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+
